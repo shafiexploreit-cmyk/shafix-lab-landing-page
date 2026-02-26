@@ -1,4 +1,5 @@
 import ThreeBackground from "./ThreeBackground";
+import JumpingLetters from "./JumpingLetters";
 
 const HeroSection = () => {
   return (
@@ -30,9 +31,9 @@ const HeroSection = () => {
             </a>
           </div>
 
-          {/* Right side - Empty to show 3D background clearly, or we can add a specific 3D element here later */}
-          <div className="hidden lg:flex justify-center items-center h-[500px]">
-            {/* The 3D background fills the screen, so this space lets it shine through */}
+          {/* Right side - Jumping Letters */}
+          <div className="hidden lg:flex justify-center items-center h-[500px] pointer-events-auto">
+            <JumpingLetters />
           </div>
         </div>
       </div>
