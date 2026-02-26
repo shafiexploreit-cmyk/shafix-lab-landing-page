@@ -77,10 +77,11 @@ const JumpingLetters = () => {
     return (
         <div className="w-full h-full min-h-[400px]">
             <Canvas camera={{ position: [0, 0, 8], fov: 50 }}>
+                <ambientLight intensity={0.8} />
+                <pointLight position={[10, 10, 10]} />
+                <spotLight position={[-10, 10, -10]} angle={0.3} penumbra={1} />
+
                 <Suspense fallback={null}>
-                    <ambientLight intensity={0.5} />
-                    <pointLight position={[10, 10, 10]} />
-                    <spotLight position={[-10, 10, -10]} angle={0.3} penumbra={1} />
                     <Center>
                         <group>
                             {letters.map((char, index) => (
