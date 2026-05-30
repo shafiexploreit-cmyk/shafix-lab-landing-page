@@ -19,7 +19,7 @@ const LabSection = () => {
             <div className="glass-card-hover p-10 md:row-span-2 flex flex-col justify-between group">
               <div>
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 rounded-lg flex items-center justify-center" style={{ background: 'hsl(var(--primary) / 0.1)' }}>
+                  <div className="w-12 h-12 rounded-lg flex items-center justify-center" style={{ background: 'rgba(100,240,200,0.1)' }}>
                     <Brain className="w-6 h-6 text-primary" />
                   </div>
                   <span className="tag-glow" style={{ animation: 'pulse-glow 2s ease-in-out infinite' }}>
@@ -39,7 +39,7 @@ const LabSection = () => {
             {/* Small Card B */}
             <div className="glass-card-hover p-8 group">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: 'hsl(var(--primary) / 0.1)' }}>
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: 'rgba(100,240,200,0.1)' }}>
                   <Shield className="w-5 h-5 text-primary" />
                 </div>
                 <span className="tag-glow">Secure Architecture</span>
@@ -53,7 +53,7 @@ const LabSection = () => {
             {/* Small Card C */}
             <div className="glass-card-hover p-8 group">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: 'hsl(var(--primary) / 0.1)' }}>
+                <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: 'rgba(100,240,200,0.1)' }}>
                   <MessageSquare className="w-5 h-5 text-primary" />
                 </div>
                 <span className="tag-glow">Joint Venture</span>
