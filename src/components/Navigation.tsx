@@ -10,6 +10,8 @@ const Navigation = () => {
   const menuItems = [
     { title: "PHILOSOPHY", href: "#about" },
     { title: "SERVICES", href: "#services" },
+    { title: "PROCESS", href: "#process" },
+    { title: "TEAM", href: "#team" },
     { title: "LAB", href: "#lab" },
     { title: "CONTACT", href: "#contact" },
   ];
@@ -52,7 +54,7 @@ const Navigation = () => {
       <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-6 lg:px-16 pointer-events-none">
         {/* Logo */}
         <div className="pointer-events-auto">
-          <a href="#" className="font-mono-dev text-sm tracking-widest text-primary font-bold uppercase hover:text-white transition-colors">
+          <a href="/" aria-label="Shafix Lab — Home" className="font-mono-dev text-sm tracking-widest text-primary font-bold uppercase hover:text-white transition-colors">
             Shafix Lab_
           </a>
         </div>
