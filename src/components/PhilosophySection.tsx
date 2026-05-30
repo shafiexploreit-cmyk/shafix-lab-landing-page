@@ -20,7 +20,7 @@ const PhilosophySection = () => {
 
           <div className="grid grid-cols-3 gap-8 mt-16">
             {[
-              { value: "10x", label: "Faster Delivery" },
+              { value: "8+", label: "Services Offered" },
               { value: "99.9%", label: "Uptime SLA" },
               { value: "50+", label: "Projects Shipped" },
             ].map((stat) => (
