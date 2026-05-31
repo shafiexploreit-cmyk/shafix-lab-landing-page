@@ -1,5 +1,6 @@
 import { lazy, Suspense } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 const ThreeBackground = lazy(() => import("./ThreeBackground"));
 
@@ -21,11 +22,15 @@ const showcaseItems = [
 ];
 
 const HeroSection = () => {
+  const prefersReducedMotion = usePrefersReducedMotion();
+
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden circuit-bg">
-      <Suspense fallback={null}>
-        <ThreeBackground />
-      </Suspense>
+      {!prefersReducedMotion && (
+        <Suspense fallback={null}>
+          <ThreeBackground />
+        </Suspense>
+      )}
 
       <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{
         backgroundImage: `linear-gradient(hsl(var(--primary)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary)) 1px, transparent 1px)`,
