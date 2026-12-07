@@ -1,73 +1,100 @@
-import { Brain, Shield, MessageSquare } from "lucide-react";
-import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
+import { motion } from "framer-motion";
+import { Brain, MessageSquare, Shield } from "lucide-react";
+import Reveal from "./shared/Reveal";
+import Accent from "./shared/Accent";
+import SectionHeader from "./shared/SectionHeader";
+import SpotlightCard from "./shared/SpotlightCard";
 
-const LabSection = () => {
-  const ref = useScrollFadeIn();
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-  return (
-    <section className="py-32 relative circuit-bg" id="lab">
-      <div className="container mx-auto px-6 lg:px-16">
-        <div ref={ref}>
-          <p className="font-mono-dev text-sm tracking-widest text-primary mb-4 text-center">// OUR VENTURES</p>
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-16">
-            Built at <span className="text-gradient">Shafix.</span>
-          </h2>
+const ventures = [
+  {
+    icon: Shield,
+    tag: "Secure Architecture",
+    title: "NextGen Fintech",
+    body: "A peer-to-peer financial transfer protocol built for speed and security.",
+  },
+  {
+    icon: MessageSquare,
+    tag: "Joint Venture",
+    title: "Nexus SMS Gateway",
+    body: "Enterprise-grade messaging infrastructure co-developed for high-volume delivery.",
+  },
+];
 
-          {/* Bento Grid */}
-          <div className="grid md:grid-cols-2 gap-6">
-            {/* Featured Card */}
-            <div className="glass-card-hover p-10 md:row-span-2 flex flex-col justify-between group">
-              <div>
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="w-12 h-12 rounded-lg flex items-center justify-center" style={{ background: 'rgba(100,240,200,0.1)' }}>
-                    <Brain className="w-6 h-6 text-primary" />
-                  </div>
-                  <span className="tag-glow" style={{ animation: 'pulse-glow 2s ease-in-out infinite' }}>
-                    Launching Soon — 90% Ready
-                  </span>
-                </div>
-                <h3 className="text-2xl md:text-3xl font-bold mb-4 text-foreground">IslamQA AI</h3>
-                <p className="text-muted-foreground leading-relaxed text-lg">
-                  An ethical AI engine bridging authentic knowledge with modern NLP. Accurate, referenced, and instant.
-                </p>
+const LabSection = () => (
+  <section className="section" id="lab">
+    <div className="shell">
+      <SectionHeader
+        index="07"
+        eyebrow="Our ventures"
+        title={
+          <>
+            Built at <Accent>Shafix.</Accent>
+          </>
+        }
+        description="Products we incubate in-house — where we push our own stack the hardest."
+      />
+
+      <div className="grid gap-4 md:grid-cols-2">
+        {/* Featured venture */}
+        <Reveal className="md:row-span-2">
+          <SpotlightCard className="surface relative flex h-full min-h-[440px] flex-col justify-between overflow-hidden p-8 md:p-10">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_60%_at_100%_0%,rgba(92,235,197,0.14),transparent_70%)]" />
+            <div aria-hidden="true" className="grid-lines pointer-events-none absolute inset-0 opacity-70" />
+
+            <div className="relative">
+              <div className="mb-12 flex flex-wrap items-center gap-3">
+                <span className="icon-tile size-12">
+                  <Brain />
+                </span>
+                <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 font-mono text-[11px] text-primary">
+                  <span className="live-dot" /> Launching Soon — 90% Ready
+                </span>
               </div>
-              <div className="mt-8 font-mono-dev text-xs text-muted-foreground">
-                {'>'} Status: Final testing phase_
-              </div>
-            </div>
-
-            {/* Small Card B */}
-            <div className="glass-card-hover p-8 group">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: 'rgba(100,240,200,0.1)' }}>
-                  <Shield className="w-5 h-5 text-primary" />
-                </div>
-                <span className="tag-glow">Secure Architecture</span>
-              </div>
-              <h3 className="text-xl font-semibold mb-2 text-foreground">NextGen Fintech</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                A peer-to-peer financial transfer protocol built for speed and security.
+              <h3 className="text-3xl font-medium tracking-[-0.035em] md:text-5xl">IslamQA AI</h3>
+              <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">
+                An ethical AI engine bridging authentic knowledge with modern NLP. Accurate, referenced, and instant.
               </p>
             </div>
 
-            {/* Small Card C */}
-            <div className="glass-card-hover p-8 group">
-              <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: 'rgba(100,240,200,0.1)' }}>
-                  <MessageSquare className="w-5 h-5 text-primary" />
-                </div>
-                <span className="tag-glow">Joint Venture</span>
+            <div className="relative mt-12 rounded-2xl border border-white/[0.08] bg-black/30 p-5 font-mono text-xs backdrop-blur">
+              <div className="flex items-center justify-between text-muted-foreground">
+                <span>
+                  {">"} Status: Final testing phase<span className="cursor-blink text-primary">_</span>
+                </span>
+                <span className="text-primary">90%</span>
               </div>
-              <h3 className="text-xl font-semibold mb-2 text-foreground">Nexus SMS Gateway</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Enterprise-grade messaging infrastructure co-developed for high-volume delivery.
-              </p>
+              <div className="mt-3 h-1 overflow-hidden rounded-full bg-white/[0.06]">
+                <motion.div
+                  className="progress-shimmer h-full rounded-full"
+                  initial={{ width: 0 }}
+                  whileInView={{ width: "90%" }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.6, ease: EASE }}
+                />
+              </div>
             </div>
-          </div>
-        </div>
+          </SpotlightCard>
+        </Reveal>
+
+        {ventures.map((v, i) => (
+          <Reveal key={v.title} delay={0.08 + i * 0.08}>
+            <SpotlightCard className="surface h-full p-8">
+              <div className="mb-10 flex items-center gap-3">
+                <span className="icon-tile">
+                  <v.icon />
+                </span>
+                <span className="chip">{v.tag}</span>
+              </div>
+              <h3 className="text-2xl font-medium tracking-[-0.03em]">{v.title}</h3>
+              <p className="mt-3 leading-relaxed text-muted-foreground">{v.body}</p>
+            </SpotlightCard>
+          </Reveal>
+        ))}
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default LabSection;

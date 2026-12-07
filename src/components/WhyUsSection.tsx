@@ -1,5 +1,8 @@
-import { Zap, ShieldCheck, Layers, HeadphonesIcon } from "lucide-react";
-import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
+import { ArrowRight, HeadphonesIcon, Layers, ShieldCheck, Zap } from "lucide-react";
+import Reveal from "./shared/Reveal";
+import Accent from "./shared/Accent";
+import SpotlightCard from "./shared/SpotlightCard";
+import { Eyebrow } from "./shared/SectionHeader";
 
 const reasons = [
   {
@@ -32,43 +35,49 @@ const reasons = [
   },
 ];
 
-const WhyUsSection = () => {
-  const ref = useScrollFadeIn();
-
-  return (
-    <section className="py-32 relative" id="why-us">
-      <div className="container mx-auto px-6 lg:px-16">
-        <div ref={ref}>
-          <p className="font-mono-dev text-sm tracking-widest text-primary mb-4 text-center">// WHY SHAFIX LAB</p>
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-            The <span className="text-gradient">Difference.</span>
+const WhyUsSection = () => (
+  <section className="section" id="why-us">
+    <div className="shell grid gap-14 lg:grid-cols-12">
+      <div className="lg:col-span-5">
+        <Reveal className="lg:sticky lg:top-32">
+          <Eyebrow index="03">Why Shafix Lab</Eyebrow>
+          <h2 className="h2 mt-6">
+            The <Accent>difference.</Accent>
           </h2>
-          <p className="text-center text-muted-foreground mb-16 max-w-xl mx-auto">
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">
             Dozens of agencies exist. Here's why clients choose us and stay.
           </p>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {reasons.map((r) => (
-              <div key={r.title} className="glass-card-hover p-7 group flex flex-col">
-                <div
-                  className="w-11 h-11 rounded-lg flex items-center justify-center mb-5 transition-all duration-300 group-hover:scale-110"
-                  style={{ background: "rgba(100,240,200,0.1)" }}
-                >
-                  <r.icon className="w-5 h-5 text-primary" />
-                </div>
-                <h3 className="text-lg font-semibold mb-2 text-foreground">{r.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-6 flex-1">{r.description}</p>
-                <div className="pt-5 border-t border-border">
-                  <span className="text-2xl font-bold text-gradient">{r.stat}</span>
-                  <span className="font-mono-dev text-xs text-muted-foreground ml-2">{r.statLabel}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+          <a href="#contact" className="btn-ghost mt-10">
+            Start your project <ArrowRight />
+          </a>
+        </Reveal>
       </div>
-    </section>
-  );
-};
+
+      <ol className="flex flex-col gap-4 lg:col-span-7">
+        {reasons.map((r, i) => (
+          <li key={r.title}>
+            <Reveal delay={i * 0.06}>
+              <SpotlightCard className="surface grid gap-8 p-7 sm:grid-cols-[1fr_auto] sm:items-end md:p-8">
+                <div>
+                  <div className="mb-5 flex items-center gap-4">
+                    <span className="icon-tile">
+                      <r.icon />
+                    </span>
+                    <h3 className="text-xl font-medium tracking-[-0.02em]">{r.title}</h3>
+                  </div>
+                  <p className="max-w-md text-sm leading-relaxed text-muted-foreground">{r.description}</p>
+                </div>
+                <div className="border-t border-white/[0.06] pt-5 sm:border-0 sm:pt-0 sm:text-right">
+                  <p className="text-3xl font-medium tracking-[-0.03em] md:text-4xl">{r.stat}</p>
+                  <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">{r.statLabel}</p>
+                </div>
+              </SpotlightCard>
+            </Reveal>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+);
 
 export default WhyUsSection;

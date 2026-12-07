@@ -1,20 +1,28 @@
-import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import Logo from "./Logo";
+import { cn } from "@/lib/utils";
 
 const menuItems = [
-  { title: "PHILOSOPHY", href: "#about" },
-  { title: "SERVICES", href: "#services" },
-  { title: "PROCESS", href: "#process" },
-  { title: "TEAM", href: "#team" },
-  { title: "LAB", href: "#lab" },
-  { title: "CONTACT", href: "#contact" },
+  { title: "Philosophy", href: "#about" },
+  { title: "Services", href: "#services" },
+  { title: "Process", href: "#process" },
+  { title: "Team", href: "#team" },
+  { title: "Lab", href: "#lab" },
+  { title: "Contact", href: "#contact" },
 ];
+
+// The desktop bar has a dedicated "Start a project" button, so Contact is left out of the links.
+const desktopItems = menuItems.slice(0, 5);
+
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [active, setActive] = useState("");
   const toggleRef = useRef<HTMLButtonElement>(null);
   const firstLinkRef = useRef<HTMLAnchorElement>(null);
 
@@ -34,9 +42,35 @@ const Navigation = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Highlight the link of the section in the middle of the viewport.
+  // Every section is observed (not only linked ones) so the highlight clears between linked sections.
+  useEffect(() => {
+    const targets = Array.from(document.querySelectorAll<HTMLElement>("main section[id]"));
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  // The overlay is mobile-only: close it if the viewport grows to desktop width
+  useEffect(() => {
+    const mql = window.matchMedia("(min-width: 1024px)");
+    const onChange = () => mql.matches && setIsOpen(false);
+    mql.addEventListener("change", onChange);
+    return () => mql.removeEventListener("change", onChange);
+  }, []);
+
   // Lock body scroll, Escape to close, and focus management while open
   useEffect(() => {
     if (!isOpen) return;
+    const toggle = toggleRef.current;
     const { overflow } = document.body.style;
     document.body.style.overflow = "hidden";
     firstLinkRef.current?.focus();
@@ -49,30 +83,19 @@ const Navigation = () => {
     return () => {
       document.body.style.overflow = overflow;
       document.removeEventListener("keydown", onKeyDown);
-      toggleRef.current?.focus();
+      toggle?.focus();
     };
   }, [isOpen]);
-
-  const menuVariants = {
-    closed: { opacity: 0, y: "-100%", transition: { duration: 0.5, ease: [0.76, 0, 0.24, 1] } },
-    open: { opacity: 1, y: "0%", transition: { duration: 0.5, ease: [0.76, 0, 0.24, 1] } },
-  };
-
-  const itemVariants = {
-    closed: { opacity: 0, y: 20 },
-    open: (i: number) => ({
-      opacity: 1,
-      y: 0,
-      transition: { delay: 0.3 + i * 0.1, duration: 0.4, ease: "easeOut" },
-    }),
-  };
 
   return (
     <>
       {/* Reading progress bar */}
       <div
-        className="fixed top-0 left-0 right-0 z-[60] h-0.5 origin-left bg-primary"
-        style={{ transform: `scaleX(${progress / 100})` }}
+        className="fixed inset-x-0 top-0 z-[60] h-px origin-left"
+        style={{
+          transform: `scaleX(${progress / 100})`,
+          background: "linear-gradient(90deg, rgba(var(--primary-rgb),0.2), hsl(var(--primary)), #a5f3fc)",
+        }}
         role="progressbar"
         aria-label="Page scroll progress"
         aria-valuenow={Math.round(progress)}
@@ -80,91 +103,125 @@ const Navigation = () => {
         aria-valuemax={100}
       />
 
-      {/* Fixed Top Bar */}
-      <nav
-        className={`fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-6 lg:px-16 transition-colors duration-300 ${
-          scrolled && !isOpen ? "bg-background/70 backdrop-blur-md border-b border-white/5" : ""
-        }`}
-        aria-label="Primary"
-      >
-        <a
-          href="/"
-          aria-label="Shafix Lab — Home"
-          className="font-mono-dev text-sm tracking-widest text-primary font-bold uppercase hover:text-white transition-colors"
+      <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 md:pt-5">
+        <nav
+          aria-label="Primary"
+          className={cn(
+            "mx-auto flex h-14 max-w-6xl items-center justify-between rounded-full border pl-4 pr-2 transition-all duration-500 md:pl-5",
+            scrolled && !isOpen
+              ? "border-white/10 bg-[hsl(228_40%_5%/0.72)] shadow-[0_12px_40px_-16px_rgba(0,0,0,0.7)] backdrop-blur-xl"
+              : "border-transparent bg-transparent"
+          )}
         >
-          Shafix Lab_
-        </a>
+          <a href="#top" aria-label="Shafix Lab — Home" className="rounded-lg">
+            <Logo />
+          </a>
 
-        <button
-          ref={toggleRef}
-          onClick={toggleMenu}
-          className="group flex items-center gap-2 px-4 py-2 bg-background/50 backdrop-blur-md border border-white/10 rounded-full hover:border-primary/50 transition-all duration-300"
-          aria-label={isOpen ? "Close menu" : "Open menu"}
-          aria-expanded={isOpen}
-          aria-controls="primary-menu"
-        >
-          <span className="font-mono-dev text-xs uppercase hidden sm:block group-hover:text-primary transition-colors">
-            {isOpen ? "Close" : "Menu"}
-          </span>
-          <div className="relative w-5 h-5 flex items-center justify-center">
-            <AnimatePresence mode="wait">
-              {isOpen ? (
-                <motion.div key="close" initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0, rotate: 90 }} transition={{ duration: 0.2 }}>
-                  <X className="w-5 h-5 text-primary" />
-                </motion.div>
-              ) : (
-                <motion.div key="menu" initial={{ scale: 0, rotate: 90 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0, rotate: -90 }} transition={{ duration: 0.2 }}>
-                  <Menu className="w-5 h-5 text-white group-hover:text-primary transition-colors" />
-                </motion.div>
-              )}
-            </AnimatePresence>
+          <ul className="hidden items-center gap-1 lg:flex">
+            {desktopItems.map((item) => {
+              const isActive = active === item.href;
+              return (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    aria-current={isActive ? "true" : undefined}
+                    className={cn(
+                      "relative isolate block rounded-full px-4 py-2 text-sm transition-colors duration-300",
+                      isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                    )}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active"
+                        className="absolute inset-0 -z-10 rounded-full border border-white/[0.08] bg-white/[0.06]"
+                        transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
+                      />
+                    )}
+                    {item.title}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="flex items-center gap-2">
+            <a href="#contact" className="btn-primary hidden h-10 px-5 text-sm sm:inline-flex">
+              Start a project <ArrowUpRight />
+            </a>
+
+            <button
+              ref={toggleRef}
+              onClick={toggleMenu}
+              className="grid size-10 place-items-center rounded-full border border-white/10 bg-white/[0.04] backdrop-blur-md transition-colors duration-300 hover:border-white/25 lg:hidden"
+              aria-label={isOpen ? "Close menu" : "Open menu"}
+              aria-expanded={isOpen}
+              aria-controls="primary-menu"
+            >
+              <AnimatePresence mode="wait" initial={false}>
+                {isOpen ? (
+                  <motion.span key="close" initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0, rotate: 90 }} transition={{ duration: 0.2 }}>
+                    <X className="size-[18px] text-primary" />
+                  </motion.span>
+                ) : (
+                  <motion.span key="menu" initial={{ scale: 0, rotate: 90 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0, rotate: -90 }} transition={{ duration: 0.2 }}>
+                    <Menu className="size-[18px]" />
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </button>
           </div>
-        </button>
-      </nav>
+        </nav>
+      </header>
 
-      {/* Fullscreen Menu Overlay */}
+      {/* Fullscreen menu overlay (mobile + tablet) */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             id="primary-menu"
-            variants={menuVariants}
-            initial="closed"
-            animate="open"
-            exit="closed"
-            className="fixed inset-0 z-40 bg-background flex flex-col items-center justify-center"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.35, ease: EASE }}
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-background/95 backdrop-blur-2xl lg:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Site menu"
           >
-            <div
-              className="absolute inset-0 opacity-[0.03] pointer-events-none"
-              style={{
-                backgroundImage: `radial-gradient(circle at center, hsl(var(--primary)) 1px, transparent 1px)`,
-                backgroundSize: "40px 40px",
-              }}
-            />
+            <div aria-hidden="true" className="hero-aurora opacity-60" />
 
-            <ul className="flex flex-col gap-8 text-center list-none">
+            <ul className="relative mt-28 flex flex-col px-6">
               {menuItems.map((item, i) => (
-                <motion.li key={item.title} custom={i} variants={itemVariants} className="overflow-hidden">
+                <motion.li
+                  key={item.href}
+                  initial={{ opacity: 0, y: 24 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.08 + i * 0.05, duration: 0.5, ease: EASE }}
+                  className="border-b border-white/[0.06]"
+                >
                   <a
                     ref={i === 0 ? firstLinkRef : undefined}
                     href={item.href}
                     onClick={closeMenu}
-                    className="block text-5xl md:text-7xl font-bold tracking-tight hover:text-primary focus-visible:text-primary transition-colors duration-300 group relative"
+                    className="flex items-baseline justify-between py-5 text-4xl font-medium tracking-[-0.03em] text-foreground/90 transition-colors duration-300 hover:text-primary focus-visible:text-primary"
                   >
-                    <span className="relative z-10">{item.title}</span>
-                    <span className="absolute left-0 top-0 text-primary opacity-0 group-hover:opacity-20 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 select-none pointer-events-none" aria-hidden="true">
-                      {item.title}
-                    </span>
+                    <span>{item.title}</span>
+                    <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
                   </a>
                 </motion.li>
               ))}
             </ul>
 
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1, transition: { delay: 0.8 } }} className="absolute bottom-10 text-center font-mono-dev text-xs text-muted-foreground">
-              <p>DESIGNED IN THE VOID</p>
-              <p className="mt-2">© 2026 SHAFIX LAB</p>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1, transition: { delay: 0.45 } }}
+              className="relative mt-auto px-6 pb-10 pt-12"
+            >
+              <a href="mailto:hello@shafixlab.com" className="text-lg text-foreground/90 hover:text-primary">
+                hello@shafixlab.com
+              </a>
+              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                © 2026 Shafix Lab · Designed in the void
+              </p>
             </motion.div>
           </motion.div>
         )}

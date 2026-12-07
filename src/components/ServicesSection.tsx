@@ -1,5 +1,8 @@
-import { Code2, Smartphone, Server, Palette, Film, PenTool, Cloud, Brain } from "lucide-react";
-import { useScrollFadeIn } from "@/hooks/useScrollFadeIn";
+import { ArrowUpRight, Brain, Cloud, Code2, Film, Palette, PenTool, Server, Smartphone } from "lucide-react";
+import Reveal from "./shared/Reveal";
+import Accent from "./shared/Accent";
+import SectionHeader from "./shared/SectionHeader";
+import SpotlightCard from "./shared/SpotlightCard";
 
 const services = [
   {
@@ -52,44 +55,53 @@ const services = [
   },
 ];
 
-const ServicesSection = () => {
-  const ref = useScrollFadeIn();
+const ServicesSection = () => (
+  <section className="section" id="services">
+    <div className="shell">
+      <SectionHeader
+        index="02"
+        eyebrow="Services"
+        title={
+          <>
+            Everything you need. <Accent>Under one roof.</Accent>
+          </>
+        }
+        description="One team. Every digital service. From idea to launch and beyond."
+      />
 
-  return (
-    <section className="py-32 relative" id="services">
-      <div className="container mx-auto px-6 lg:px-16">
-        <div ref={ref}>
-          <p className="font-mono-dev text-sm tracking-widest text-primary mb-4 text-center">// SERVICES</p>
-          <h2 className="text-4xl md:text-5xl font-bold text-center mb-4">
-            Everything You <span className="text-gradient">Need.</span>
-          </h2>
-          <p className="text-center text-muted-foreground mb-16 max-w-xl mx-auto">
-            One team. Every digital service. From idea to launch and beyond.
-          </p>
+      <Reveal>
+        <ul className="hairline-grid sm:grid-cols-2 lg:grid-cols-4">
+          {services.map((service, i) => (
+            <li key={service.title} className="bg-background">
+              <SpotlightCard className="group flex h-full flex-col p-7 transition-colors duration-500 hover:bg-white/[0.015] md:p-8">
+                <div className="mb-14 flex items-start justify-between">
+                  <span className="icon-tile">
+                    <service.icon />
+                  </span>
+                  <span className="font-mono text-xs text-muted-foreground/70">{String(i + 1).padStart(2, "0")}</span>
+                </div>
+                <h3 className="flex items-center gap-2 text-lg font-medium tracking-[-0.02em]">
+                  {service.title}
+                  <ArrowUpRight className="size-4 -translate-x-1 text-primary opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+                </h3>
+                <p className="mt-3 flex-1 text-sm leading-relaxed text-muted-foreground">{service.description}</p>
+                <p className="mt-8 font-mono text-[11px] text-muted-foreground/80">{service.tags.join("  ·  ")}</p>
+              </SpotlightCard>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-            {services.map((service) => (
-              <div key={service.title} className="glass-card-hover p-7 group cursor-default flex flex-col">
-                <div
-                  className="w-11 h-11 rounded-lg flex items-center justify-center mb-5 transition-colors duration-300"
-                  style={{ background: "rgba(100,240,200,0.1)" }}
-                >
-                  <service.icon className="w-5 h-5 text-primary" />
-                </div>
-                <h3 className="text-lg font-semibold mb-2 text-foreground">{service.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed mb-4 flex-1">{service.description}</p>
-                <div className="flex flex-wrap gap-2 mt-auto">
-                  {service.tags.map((tag) => (
-                    <span key={tag} className="tag-glow text-[10px]">{tag}</span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
+      <Reveal className="mt-10 flex flex-col items-start justify-between gap-6 rounded-3xl border border-white/[0.07] px-7 py-6 sm:flex-row sm:items-center md:px-8">
+        <p className="text-muted-foreground">
+          <span className="text-foreground">Not sure what you need?</span> Tell us the goal — we'll shape the team around it.
+        </p>
+        <a href="#contact" className="btn-ghost h-11 shrink-0 px-6 text-sm">
+          Talk to us <ArrowUpRight />
+        </a>
+      </Reveal>
+    </div>
+  </section>
+);
 
 export default ServicesSection;

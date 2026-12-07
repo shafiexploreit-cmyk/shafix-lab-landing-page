@@ -1,109 +1,118 @@
-import { Github, Linkedin, Twitter, Mail, MapPin } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Github, Linkedin, Mail, MapPin, Twitter } from "lucide-react";
+import Logo from "./Logo";
 
-const Footer = () => {
-  const serviceLinks = [
-    "Web Development", "Mobile Engineering", "Backend & APIs",
-    "UI/UX Design", "Motion Graphics", "Content Writing",
-    "Cloud & DevOps", "AI & ML Integration",
-  ];
+const serviceLinks = [
+  "Web Development", "Mobile Engineering", "Backend & APIs",
+  "UI/UX Design", "Motion Graphics", "Content Writing",
+  "Cloud & DevOps", "AI & ML Integration",
+];
 
-  const companyLinks = [
-    { label: "Philosophy", href: "#about" },
-    { label: "Services", href: "#services" },
-    { label: "Process", href: "#process" },
-    { label: "Team", href: "#team" },
-    { label: "Lab", href: "#lab" },
-    { label: "Contact", href: "#contact" },
-  ];
+const companyLinks = [
+  { label: "Philosophy", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Process", href: "#process" },
+  { label: "Team", href: "#team" },
+  { label: "Lab", href: "#lab" },
+  { label: "Contact", href: "#contact" },
+];
 
-  return (
-    <footer className="border-t border-border pt-20 pb-10">
-      <div className="container mx-auto px-6 lg:px-16">
-        <div className="grid md:grid-cols-4 gap-12 mb-16">
-          {/* Brand */}
-          <div className="md:col-span-1">
-            <h3 className="text-xl font-bold mb-2">
-              Shafix<span className="text-gradient"> Lab</span>
-            </h3>
-            <p className="font-mono-dev text-xs text-muted-foreground mb-6">Engineering the X-factor.</p>
-            <div className="flex flex-col gap-3 text-sm text-muted-foreground">
-              <a href="mailto:hello@shafixlab.com" className="flex items-center gap-2 hover:text-primary transition-colors">
-                <Mail className="w-4 h-4" /> hello@shafixlab.com
-              </a>
-              <span className="flex items-center gap-2">
-                <MapPin className="w-4 h-4" /> Remote — Worldwide
-              </span>
-            </div>
-            <div className="flex items-center gap-3 mt-6">
-              {[
-                { Icon: Github, href: "#", label: "GitHub" },
-                { Icon: Linkedin, href: "#", label: "LinkedIn" },
-                { Icon: Twitter, href: "#", label: "Twitter / X" },
-              ].map(({ Icon, href, label }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-lg glass-card flex items-center justify-center text-muted-foreground hover:text-primary hover:border-primary/50 transition-all duration-300"
-                >
-                  <Icon className="w-4 h-4" />
-                </a>
-              ))}
-            </div>
-          </div>
+const socials = [
+  { Icon: Github, href: "#", label: "GitHub" },
+  { Icon: Linkedin, href: "#", label: "LinkedIn" },
+  { Icon: Twitter, href: "#", label: "Twitter / X" },
+];
 
-          {/* Services */}
-          <div>
-            <p className="font-mono-dev text-xs text-primary mb-5 tracking-widest">SERVICES</p>
-            <ul className="flex flex-col gap-3">
-              {serviceLinks.map((s) => (
-                <li key={s}>
-                  <a href="#services" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                    {s}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+const Footer = () => (
+  <footer className="relative overflow-hidden border-t border-white/[0.06] pt-24">
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
 
-          {/* Company */}
-          <div>
-            <p className="font-mono-dev text-xs text-primary mb-5 tracking-widest">COMPANY</p>
-            <ul className="flex flex-col gap-3">
-              {companyLinks.map((l) => (
-                <li key={l.label}>
-                  <a href={l.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* CTA */}
-          <div>
-            <p className="font-mono-dev text-xs text-primary mb-5 tracking-widest">READY TO BUILD?</p>
-            <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-              Have a project in mind? Let's talk. We respond within 24 hours.
-            </p>
-            <a href="#contact" className="glow-btn text-sm">
-              Get in Touch →
+    <div className="shell">
+      <div className="grid gap-12 md:grid-cols-12">
+        {/* Brand */}
+        <div className="md:col-span-4">
+          <Logo />
+          <p className="mt-4 font-mono text-xs text-muted-foreground">Engineering the X-factor.</p>
+          <div className="mt-8 flex flex-col gap-3 text-sm text-muted-foreground">
+            <a href="mailto:hello@shafixlab.com" className="inline-flex items-center gap-2.5 transition-colors hover:text-primary">
+              <Mail className="size-4" /> hello@shafixlab.com
             </a>
+            <span className="inline-flex items-center gap-2.5">
+              <MapPin className="size-4" /> Remote — Worldwide
+            </span>
+          </div>
+          <div className="mt-8 flex items-center gap-2">
+            {socials.map(({ Icon, href, label }) => (
+              <a
+                key={label}
+                href={href}
+                aria-label={label}
+                rel="noopener noreferrer"
+                className="grid size-10 place-items-center rounded-full border border-white/10 text-muted-foreground transition-colors duration-300 hover:border-white/25 hover:text-foreground"
+              >
+                <Icon className="size-4" />
+              </a>
+            ))}
           </div>
         </div>
 
-        <div className="pt-8 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
-          <p className="font-mono-dev text-xs text-muted-foreground">
-            © 2026 Shafix Lab. All Rights Reserved.
+        {/* Services */}
+        <div className="md:col-span-3">
+          <p className="eyebrow mb-6">Services</p>
+          <ul className="flex flex-col gap-3">
+            {serviceLinks.map((s) => (
+              <li key={s}>
+                <a href="#services" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                  {s}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Company */}
+        <div className="md:col-span-2">
+          <p className="eyebrow mb-6">Company</p>
+          <ul className="flex flex-col gap-3">
+            {companyLinks.map((l) => (
+              <li key={l.label}>
+                <a href={l.href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {/* CTA */}
+        <div className="md:col-span-3">
+          <p className="eyebrow mb-6">Ready to build?</p>
+          <p className="mb-7 text-sm leading-relaxed text-muted-foreground">
+            Have a project in mind? Let's talk. We respond within 24 hours.
           </p>
-          <p className="font-mono-dev text-xs text-muted-foreground">
-            Designed in the void. Built for the world.
-          </p>
+          <a href="#contact" className="btn-primary h-11 px-6 text-sm">
+            Get in touch <ArrowUpRight />
+          </a>
         </div>
       </div>
-    </footer>
-  );
-};
+    </div>
+
+    {/* Oversized wordmark */}
+    <div aria-hidden="true" className="pointer-events-none mt-20 select-none overflow-hidden text-center">
+      <span className="block translate-y-[18%] bg-gradient-to-b from-white/[0.11] to-transparent bg-clip-text text-[17.5vw] font-semibold leading-[0.85] tracking-[-0.065em] text-transparent">
+        Shafix Lab
+      </span>
+    </div>
+
+    <div className="relative border-t border-white/[0.06] bg-background">
+      <div className="shell flex flex-col items-center justify-between gap-4 py-7 md:flex-row">
+        <p className="font-mono text-xs text-muted-foreground">© 2026 Shafix Lab. All Rights Reserved.</p>
+        <p className="font-mono text-xs text-muted-foreground">Designed in the void. Built for the world.</p>
+        <a href="#top" className="inline-flex items-center gap-2 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground">
+          Back to top <ArrowUp className="size-3.5" />
+        </a>
+      </div>
+    </div>
+  </footer>
+);
 
 export default Footer;

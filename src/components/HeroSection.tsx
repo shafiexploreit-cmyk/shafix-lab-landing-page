@@ -1,8 +1,13 @@
 import { lazy, Suspense } from "react";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, Check, Clock, ShieldCheck } from "lucide-react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import CountUp from "./shared/CountUp";
+import { cn } from "@/lib/utils";
 
 const ThreeBackground = lazy(() => import("./ThreeBackground"));
+
+const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 const servicePills = ["Web Dev", "Mobile", "UI/UX", "Motion", "Content", "Cloud", "AI/ML"];
 
@@ -21,105 +26,248 @@ const showcaseItems = [
   { label: "AI Integration", done: false },
 ];
 
-const HeroSection = () => {
-  const prefersReducedMotion = usePrefersReducedMotion();
+const crew = ["SH", "UX", "MA", "CS"];
+
+// Headline split into lines and words so each word can rise in on its own.
+const headline = [
+  [{ text: "Engineering" }],
+  [{ text: "the" }, { text: "X-factor.", accent: true }],
+];
+
+const fadeUp = (delay: number) => ({
+  initial: { opacity: 0, y: 16 },
+  animate: { opacity: 1, y: 0 },
+  transition: { delay, duration: 0.9, ease: EASE },
+});
+
+const BuildCard = () => {
+  const firstPending = showcaseItems.findIndex((s) => !s.done);
 
   return (
-    <section className="relative min-h-screen flex items-center overflow-hidden circuit-bg">
+    <motion.div
+      initial={{ opacity: 0, y: 40, scale: 0.97 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ delay: 0.5, duration: 1.2, ease: EASE }}
+      className="relative hidden lg:col-span-5 lg:block"
+    >
+      <div aria-hidden="true" className="absolute -inset-12 rounded-full bg-[radial-gradient(closest-side,rgba(92,235,197,0.16),transparent)] blur-2xl" />
+
+      <div className="relative rounded-[28px] bg-gradient-to-b from-white/20 via-white/[0.06] to-white/[0.02] p-px shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)]">
+        <div className="rounded-[27px] bg-[hsl(228_35%_6%/0.88)] p-6 pb-10 backdrop-blur-xl">
+          {/* Window chrome */}
+          <div className="mb-7 flex items-center justify-between">
+            <div className="flex gap-1.5" aria-hidden="true">
+              {[0, 1, 2].map((i) => (
+                <span key={i} className="size-2.5 rounded-full bg-white/10" />
+              ))}
+            </div>
+            <span className="font-mono text-[11px] text-muted-foreground">sprint.shafix</span>
+            <span className="inline-flex items-center gap-2 font-mono text-[11px] text-primary">
+              <span className="live-dot" /> Live
+            </span>
+          </div>
+
+          <p className="eyebrow mb-2">Current build</p>
+          <h3 className="mb-6 text-xl font-medium tracking-[-0.02em]">Full-Stack Product Sprint</h3>
+
+          <ul className="space-y-1">
+            {showcaseItems.map((item, i) => {
+              const inProgress = i === firstPending;
+              return (
+                <li
+                  key={item.label}
+                  className={cn("flex items-center gap-3 rounded-xl px-3 py-2.5", inProgress && "bg-white/[0.035]")}
+                >
+                  <span
+                    className={cn(
+                      "grid size-5 shrink-0 place-items-center rounded-full",
+                      item.done ? "bg-primary/15 text-primary" : inProgress ? "border border-primary/40" : "border border-white/10"
+                    )}
+                  >
+                    {item.done && <Check className="size-3" strokeWidth={3} />}
+                    {inProgress && <span className="size-1.5 animate-pulse rounded-full bg-primary" />}
+                  </span>
+                  <span className={cn("text-sm", item.done || inProgress ? "text-foreground" : "text-muted-foreground")}>
+                    {item.label}
+                  </span>
+                  <span className="ml-auto font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                    {item.done ? "Done" : inProgress ? "In progress" : "Queued"}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+
+          <div className="mt-6 border-t border-white/[0.06] pt-5">
+            <div className="mb-2.5 flex justify-between font-mono text-[11px]">
+              <span className="text-muted-foreground">Progress</span>
+              <span className="text-primary">60%</span>
+            </div>
+            <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]">
+              <motion.div
+                className="progress-shimmer h-full rounded-full"
+                initial={{ width: 0 }}
+                animate={{ width: "60%" }}
+                transition={{ delay: 1.1, duration: 1.6, ease: EASE }}
+              />
+            </div>
+          </div>
+
+          <div className="mt-5 flex items-center justify-between">
+            <div className="flex -space-x-2" aria-hidden="true">
+              {crew.map((c) => (
+                <span
+                  key={c}
+                  className="grid size-7 place-items-center rounded-full border-2 border-[hsl(228_35%_6%)] bg-gradient-to-b from-white/20 to-white/5 font-mono text-[9px] text-foreground"
+                >
+                  {c}
+                </span>
+              ))}
+            </div>
+            <span className="font-mono text-[11px] text-muted-foreground">Core team on it</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Floating proof chips */}
+      <motion.div
+        animate={{ y: [0, -8, 0] }}
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute -left-10 -top-6 flex items-center gap-3 rounded-2xl border border-white/10 bg-[hsl(228_35%_7%/0.85)] px-4 py-3 shadow-2xl backdrop-blur-xl"
+      >
+        <span className="icon-tile size-9 rounded-lg [&_svg]:size-4">
+          <ShieldCheck />
+        </span>
+        <div>
+          <p className="text-sm font-medium leading-none">99.9%</p>
+          <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Uptime SLA</p>
+        </div>
+      </motion.div>
+
+      <motion.div
+        animate={{ y: [0, 8, 0] }}
+        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute -bottom-7 right-8 flex items-center gap-3 rounded-2xl border border-white/10 bg-[hsl(228_35%_7%/0.85)] px-4 py-3 shadow-2xl backdrop-blur-xl"
+      >
+        <span className="icon-tile size-9 rounded-lg [&_svg]:size-4">
+          <Clock />
+        </span>
+        <div>
+          <p className="text-sm font-medium leading-none">&lt; 24h</p>
+          <p className="mt-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Response time</p>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+};
+
+const HeroSection = () => {
+  const prefersReducedMotion = usePrefersReducedMotion();
+  let wordIndex = 0;
+
+  return (
+    <section id="top" className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
+      {/* Background layers */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="hero-aurora" />
+        <div className="grid-lines absolute inset-0" />
+        <div className="absolute inset-x-0 bottom-0 h-48 bg-gradient-to-b from-transparent to-background" />
+      </div>
+
       {!prefersReducedMotion && (
-        <Suspense fallback={null}>
-          <ThreeBackground />
-        </Suspense>
+        <div aria-hidden="true" className="mask-radial absolute inset-0 -z-10 opacity-70">
+          <Suspense fallback={null}>
+            <ThreeBackground />
+          </Suspense>
+        </div>
       )}
 
-      <div className="absolute inset-0 opacity-[0.02] pointer-events-none" style={{
-        backgroundImage: `linear-gradient(hsl(var(--primary)) 1px, transparent 1px), linear-gradient(90deg, hsl(var(--primary)) 1px, transparent 1px)`,
-        backgroundSize: '60px 60px'
-      }} />
-
-      <div className="container mx-auto px-6 lg:px-16 relative z-10 pt-28 pb-16">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-
+      <div className="shell pb-20 pt-32 md:pt-40">
+        <div className="grid items-center gap-16 lg:grid-cols-12">
           {/* Left column */}
-          <div>
-            <p className="font-mono-dev text-sm tracking-widest text-primary mb-6 uppercase">
-              {'>'} Shafix Lab_
-            </p>
-            <h1 className="text-5xl md:text-7xl font-extrabold leading-tight mb-6">
-              Engineering the{" "}
-              <span className="text-gradient">X-factor.</span>
+          <div className="lg:col-span-7">
+            <motion.a
+              href="#lab"
+              {...fadeUp(0)}
+              className="group mb-9 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/[0.03] py-1.5 pl-1.5 pr-4 text-sm text-muted-foreground backdrop-blur transition-colors duration-300 hover:border-white/20 hover:text-foreground"
+            >
+              <span className="rounded-full bg-primary/15 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-primary">
+                New
+              </span>
+              IslamQA AI is launching soon
+              <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+            </motion.a>
+
+            <h1
+              aria-label="Engineering the X-factor."
+              className="text-[clamp(3.25rem,7.4vw,6.75rem)] font-medium leading-[0.98] tracking-[-0.05em]"
+            >
+              {headline.map((line, li) => (
+                <span key={li} aria-hidden="true" className="block">
+                  {line.map((word) => {
+                    const delay = 0.15 + wordIndex++ * 0.09;
+                    return (
+                      <span
+                        key={word.text}
+                        className="-mb-[0.12em] mr-[0.22em] inline-block overflow-hidden pb-[0.12em] align-bottom last:mr-0"
+                      >
+                        <motion.span
+                          className={cn(
+                            "inline-block",
+                            word.accent && "font-serif font-normal italic tracking-[-0.02em] text-accent-gradient pl-[0.02em] pr-[0.08em]"
+                          )}
+                          initial={{ y: "110%" }}
+                          animate={{ y: "0%" }}
+                          transition={{ delay, duration: 1, ease: EASE }}
+                        >
+                          {word.text}
+                        </motion.span>
+                      </span>
+                    );
+                  })}
+                </span>
+              ))}
             </h1>
-            <p className="text-lg md:text-xl text-muted-foreground leading-relaxed mb-8 max-w-xl">
+
+            <motion.p {...fadeUp(0.5)} className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
               One team. Every digital service. We build software, design experiences, create motion, and write content that converts.
-            </p>
+            </motion.p>
 
-            {/* Service pills */}
-            <div className="flex flex-wrap gap-2 mb-10">
+            <motion.div {...fadeUp(0.6)} className="mt-10 flex flex-wrap gap-3">
+              <a href="#contact" className="btn-primary">
+                Start your project <ArrowRight />
+              </a>
+              <a href="#services" className="btn-ghost">
+                Explore services
+              </a>
+            </motion.div>
+
+            <motion.ul {...fadeUp(0.7)} className="mt-10 flex flex-wrap gap-2" aria-label="What we do">
               {servicePills.map((pill) => (
-                <span key={pill} className="tag-glow">{pill}</span>
+                <li key={pill} className="chip">
+                  {pill}
+                </li>
               ))}
-            </div>
-
-            {/* CTAs */}
-            <div className="flex flex-wrap gap-4 mb-14">
-              <a href="#contact" className="glow-btn text-base">
-                Start Your Project →
-              </a>
-              <a
-                href="#services"
-                className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-semibold border border-border text-muted-foreground hover:border-primary/50 hover:text-primary transition-all duration-300"
-              >
-                Our Services <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
-
-            {/* Stats row */}
-            <div className="grid grid-cols-4 gap-4 border-t border-border pt-8">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <div className="text-2xl font-bold text-gradient">{s.value}</div>
-                  <div className="font-mono-dev text-xs text-muted-foreground mt-1">{s.label}</div>
-                </div>
-              ))}
-            </div>
+            </motion.ul>
           </div>
 
-          {/* Right column — floating service card */}
-          <div className="hidden lg:flex justify-center items-center">
-            <div className="glass-card p-8 w-full max-w-sm" style={{ animation: 'float 6s ease-in-out infinite' }}>
-              <p className="font-mono-dev text-xs text-primary mb-5 tracking-widest">// CURRENT BUILD</p>
-              <h3 className="text-lg font-bold mb-6 text-foreground">Full-Stack Product Sprint</h3>
-              <div className="flex flex-col gap-3">
-                {showcaseItems.map((item) => (
-                  <div key={item.label} className="flex items-center gap-3">
-                    <CheckCircle2
-                      className={`w-4 h-4 flex-shrink-0 ${item.done ? "text-primary" : "text-muted-foreground/30"}`}
-                    />
-                    <span className={`text-sm ${item.done ? "text-foreground" : "text-muted-foreground/40 line-through"}`}>
-                      {item.label}
-                    </span>
-                    {item.done && (
-                      <span className="ml-auto tag-glow text-[10px]">Done</span>
-                    )}
-                  </div>
-                ))}
-              </div>
-              <div className="mt-6 pt-5 border-t border-border">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="font-mono-dev text-xs text-muted-foreground">Progress</span>
-                  <span className="font-mono-dev text-xs text-primary">60%</span>
-                </div>
-                <div className="h-1.5 rounded-full bg-muted overflow-hidden">
-                  <div
-                    className="h-full rounded-full"
-                    style={{ width: "60%", background: "hsl(var(--primary))", boxShadow: "0 0 8px rgba(100,240,200,0.6)" }}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-
+          <BuildCard />
         </div>
+
+        {/* Stats row */}
+        <motion.dl
+          {...fadeUp(0.85)}
+          className="mt-20 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/[0.07] bg-white/[0.07] md:grid-cols-4"
+        >
+          {stats.map((s) => (
+            <div key={s.label} className="flex flex-col-reverse gap-2 bg-background/85 px-6 py-6 backdrop-blur md:px-8">
+              <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">{s.label}</dt>
+              <dd className="text-3xl font-medium tracking-[-0.03em] md:text-4xl">
+                <CountUp value={s.value} />
+              </dd>
+            </div>
+          ))}
+        </motion.dl>
       </div>
     </section>
   );
