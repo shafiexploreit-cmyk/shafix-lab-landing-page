@@ -3,6 +3,7 @@ import Reveal from "./shared/Reveal";
 import Accent from "./shared/Accent";
 import SectionHeader from "./shared/SectionHeader";
 import SpotlightCard from "./shared/SpotlightCard";
+import BuildCard from "./BuildCard";
 
 // Who does what in each phase: AI speeds the work up, people own the decisions.
 const phases = [
@@ -113,26 +114,35 @@ const AIWorkflowSection = () => (
         </div>
       </Reveal>
 
-      <div className="mt-4 grid gap-4 md:grid-cols-3">
-        {principles.map((pr, i) => (
-          <Reveal key={pr.title} delay={0.08 + i * 0.08}>
-            <SpotlightCard className="surface flex h-full flex-col p-7">
-              <span className="icon-tile mb-8">
-                <pr.icon />
-              </span>
-              <h3 className="text-lg font-medium tracking-[-0.02em]">{pr.title}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{pr.body}</p>
-              {pr.link && (
-                <a
-                  href={pr.link.href}
-                  className="mt-6 inline-flex items-center gap-1.5 font-mono text-xs text-primary transition-colors hover:text-foreground"
-                >
-                  {pr.link.label} <ArrowUpRight className="size-3.5" />
-                </a>
-              )}
-            </SpotlightCard>
-          </Reveal>
-        ))}
+      <div className="mt-4 grid gap-4 lg:grid-cols-12">
+        {/* The sprint card: team and AI copilot working side by side */}
+        <Reveal className="lg:col-span-5">
+          <BuildCard className="h-full" />
+        </Reveal>
+
+        <div className="flex flex-col gap-4 lg:col-span-7">
+          {principles.map((pr, i) => (
+            <Reveal key={pr.title} delay={0.08 + i * 0.08} className="flex-1">
+              <SpotlightCard className="surface flex h-full items-center gap-5 p-7">
+                <span className="icon-tile">
+                  <pr.icon />
+                </span>
+                <div className="flex flex-col">
+                  <h3 className="text-lg font-medium tracking-[-0.02em]">{pr.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{pr.body}</p>
+                  {pr.link && (
+                    <a
+                      href={pr.link.href}
+                      className="mt-4 inline-flex items-center gap-1.5 font-mono text-xs text-primary transition-colors hover:text-foreground"
+                    >
+                      {pr.link.label} <ArrowUpRight className="size-3.5" />
+                    </a>
+                  )}
+                </div>
+              </SpotlightCard>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </div>
   </section>

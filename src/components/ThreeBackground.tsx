@@ -4,7 +4,7 @@ import { Points, PointMaterial } from "@react-three/drei";
 import * as THREE from "three";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
-const ParticleField = () => {
+export const ParticleField = () => {
   const pointsRef = useRef<THREE.Points>(null!);
   const groupRef = useRef<THREE.Group>(null!);
 
@@ -36,7 +36,7 @@ const ParticleField = () => {
   return (
     <group ref={groupRef}>
       <Points ref={pointsRef} positions={positions} stride={3} frustumCulled={false}>
-        <PointMaterial transparent color="#5ce1e6" size={0.03} sizeAttenuation depthWrite={false} blending={THREE.AdditiveBlending} />
+        <PointMaterial transparent opacity={0.75} color="#5ce1e6" size={0.03} sizeAttenuation depthWrite={false} blending={THREE.AdditiveBlending} />
       </Points>
     </group>
   );
