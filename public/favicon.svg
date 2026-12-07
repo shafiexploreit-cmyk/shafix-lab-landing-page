@@ -4,9 +4,30 @@
       <stop offset="0" stop-color="#151b2b"/>
       <stop offset="1" stop-color="#070a12"/>
     </linearGradient>
+    <radialGradient id="core" cx="0.38" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#d7fff3"/>
+      <stop offset="0.45" stop-color="#5cebc5"/>
+      <stop offset="1" stop-color="#1a9d7a"/>
+    </radialGradient>
+    <clipPath id="over-core">
+      <circle cx="32" cy="33" r="11.6"/>
+    </clipPath>
   </defs>
   <rect width="64" height="64" rx="16" fill="url(#bg)"/>
   <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
-  <path d="M19 19l26 26" stroke="#5cebc5" stroke-width="7" stroke-linecap="round" fill="none"/>
-  <path d="M45 19L19 45" stroke="#f1f3f8" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <g transform="rotate(-28 32 33)" fill="none" stroke-linecap="round">
+    <!-- orbit: back half sits behind the core -->
+    <ellipse cx="32" cy="33" rx="24" ry="6.5" stroke="#f1f3f8" stroke-width="3.4"/>
+  </g>
+  <!-- AI core -->
+  <circle cx="32" cy="33" r="11.6" fill="#0e1320"/>
+  <circle cx="32" cy="33" r="10" fill="url(#core)"/>
+  <g transform="rotate(-28 32 33)" fill="none" stroke-linecap="round">
+    <!-- orbit: front half passes over the core -->
+    <path d="M8 33A24 6.5 0 0 0 56 33" stroke="#0e1320" stroke-width="6.2" clip-path="url(#over-core)"/>
+    <path d="M8 33A24 6.5 0 0 0 56 33" stroke="#f1f3f8" stroke-width="3.4"/>
+  </g>
+  <!-- service node riding the orbit -->
+  <circle cx="46.27" cy="20.68" r="6" fill="#0e1320"/>
+  <circle cx="46.27" cy="20.68" r="4.5" fill="#f1f3f8"/>
 </svg>

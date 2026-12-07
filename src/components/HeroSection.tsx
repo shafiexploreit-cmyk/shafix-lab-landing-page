@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Clock, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import CountUp from "./shared/CountUp";
 import Magnetic from "./shared/Magnetic";
 import { cn } from "@/lib/utils";
@@ -30,11 +30,9 @@ const fadeUp = (delay: number) => ({
   transition: { delay, duration: 0.9, ease: EASE },
 });
 
-// Glass proof chips that float around the 3D mark.
+// Glass chip under the 3D scene. Uptime and response time live in the stats row, so the orbits stay uncluttered.
 const chips = [
-  { icon: ShieldCheck, value: "99.9%", label: "Uptime SLA", className: "left-0 top-[16%]", y: [0, -8, 0], duration: 6 },
-  { icon: Sparkles, value: "Human-led", label: "AI-accelerated", className: "right-0 top-[44%]", y: [0, 10, 0], duration: 7.5 },
-  { icon: Clock, value: "< 24h", label: "Response time", className: "bottom-[10%] left-[12%]", y: [0, 8, 0], duration: 7 },
+  { icon: Sparkles, value: "Human-led", label: "AI-accelerated", className: "bottom-[2%] right-[8%]", y: [0, 6, 0], duration: 7.5 },
 ];
 
 const HeroSection = () => {
@@ -130,7 +128,7 @@ const HeroSection = () => {
             </motion.ul>
           </div>
 
-          {/* Right column: room for the 3D mark, with proof chips around it */}
+          {/* Right column: room for the AI core and its orbits, with a chip beneath */}
           <div aria-hidden="true" className="relative hidden h-[540px] lg:col-span-5 lg:block">
             {chips.map((chip, i) => (
               <motion.div
