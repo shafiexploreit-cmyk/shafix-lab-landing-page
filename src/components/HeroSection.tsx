@@ -194,7 +194,7 @@ const HeroSection = () => {
               <span className="rounded-full bg-primary/15 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-primary">
                 New
               </span>
-              IslamQA AI is launching soon
+              Rahbar Pro is launching soon
               <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
             </motion.a>
 

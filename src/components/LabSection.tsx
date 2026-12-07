@@ -1,11 +1,13 @@
 import { motion } from "framer-motion";
-import { Brain, MessageSquare, Shield } from "lucide-react";
+import { MessageSquare, MoonStar, Shield } from "lucide-react";
 import Reveal from "./shared/Reveal";
 import Accent from "./shared/Accent";
 import SectionHeader from "./shared/SectionHeader";
 import SpotlightCard from "./shared/SpotlightCard";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
+const rahbarFeatures = ["AI answers", "Quran & Hadith", "Salat & Qibla", "Scholar sessions", "Bangla · English"];
 
 const ventures = [
   {
@@ -46,22 +48,30 @@ const LabSection = () => (
             <div className="relative">
               <div className="mb-12 flex flex-wrap items-center gap-3">
                 <span className="icon-tile size-12">
-                  <Brain />
+                  <MoonStar />
                 </span>
                 <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 font-mono text-[11px] text-primary">
                   <span className="live-dot" /> Launching Soon — 90% Ready
                 </span>
               </div>
-              <h3 className="text-3xl font-medium tracking-[-0.035em] md:text-5xl">IslamQA AI</h3>
+              <h3 className="text-3xl font-medium tracking-[-0.035em] md:text-5xl">Rahbar Pro</h3>
               <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">
-                An ethical AI engine bridging authentic knowledge with modern NLP. Accurate, referenced, and instant.
+                An Islamic companion app with ethical, referenced AI answers — plus Quran, hadith, salat times, Qibla and
+                one-to-one sessions with verified scholars.
               </p>
+              <ul className="mt-7 flex flex-wrap gap-2" aria-label="Rahbar Pro features">
+                {rahbarFeatures.map((f) => (
+                  <li key={f} className="chip">
+                    {f}
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div className="relative mt-12 rounded-2xl border border-white/[0.08] bg-black/30 p-5 font-mono text-xs backdrop-blur">
               <div className="flex items-center justify-between text-muted-foreground">
                 <span>
-                  {">"} Status: Final testing phase<span className="cursor-blink text-primary">_</span>
+                  {">"} Status: API live · Play Store release prep<span className="cursor-blink text-primary">_</span>
                 </span>
                 <span className="text-primary">90%</span>
               </div>
