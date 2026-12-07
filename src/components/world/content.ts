@@ -48,11 +48,31 @@ export const WORLD_LAYERS: WorldLayer[] = [
     scale: "10⁻⁶",
     name: "The core",
     title: "One idea holds it all together.",
-    body: "At the smallest scale there is a single idea: engineer the X-factor into everything we build. The founder's message lands here soon.",
+    body: "At the smallest scale there is a single idea: engineer the X-factor into everything we build.",
   },
 ];
 
 export const LAST_LAYER = WORLD_LAYERS.length - 1;
+
+export interface FounderLetter {
+  paragraphs: string[];
+  name: string;
+  role: string;
+}
+
+/**
+ * The founder's note at the core (10⁻⁶).
+ * DRAFT written from the landing page's own copy, waiting for the founder's own words.
+ */
+export const FOUNDER_LETTER: FounderLetter = {
+  paragraphs: [
+    "Shafix Lab started with a simple belief: a small senior team, working alongside AI, can build things that feel far bigger than the team behind them.",
+    "People make every decision here. AI carries the heavy lifting, so you get the speed without losing the craft.",
+    "If you came all the way down here, you already know how we think. Let’s build something together.",
+  ],
+  name: "Shafi",
+  role: "Founder & Lead Engineer",
+};
 
 /** Words drawn inside the 3D layers. Placeholders until Phase 3, like the copy above. */
 export const WORLD_TAGS = {
