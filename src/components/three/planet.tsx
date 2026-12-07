@@ -38,9 +38,12 @@ export const PlanetCore = ({ reduced, glow, halo = 0.45, coreRef, ...meshProps }
   </>
 );
 
-/** Studio lights baked once into the environment map: no network fetch, no per-frame cost. */
-export const StudioEnvironment = () => (
-  <Environment resolution={256} frames={1}>
+/**
+ * Studio lights baked once into the environment map: no network fetch, no per-frame cost.
+ * `rotation` turns the reflections; a big planet seen face-on needs them off-centre, or they read as eyes and a smile.
+ */
+export const StudioEnvironment = ({ rotation }: { rotation?: [number, number, number] }) => (
+  <Environment resolution={256} frames={1} environmentRotation={rotation}>
     <color attach="background" args={["#0b0f1c"]} />
     <Lightformer form="rect" intensity={5} position={[0, 6, 0]} rotation-x={Math.PI / 2} scale={[14, 2, 1]} color="#ffffff" />
     <Lightformer form="rect" intensity={4} position={[-7, 1, 1]} rotation-y={Math.PI / 2} scale={[7, 7, 1]} color={MINT} />

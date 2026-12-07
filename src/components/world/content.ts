@@ -53,3 +53,19 @@ export const WORLD_LAYERS: WorldLayer[] = [
 ];
 
 export const LAST_LAYER = WORLD_LAYERS.length - 1;
+
+/** Words drawn inside the 3D layers. Placeholders until Phase 3, like the copy above. */
+export const WORLD_TAGS = {
+  /** 10⁻¹: the brightest city on the surface. */
+  work: "Rahbar Pro",
+  /** 10⁻²: the stops along the road, in order. */
+  process: ["Research", "Design", "Build", "QA", "Launch"],
+  /** 10⁻³: one role per person around the table. */
+  crew: ["Strategy", "Design", "Engineering", "Motion", "Content", "Cloud", "AI"],
+  project: "Your project",
+  /** 10⁻⁴: what the AI mesh helps with, and who stays in charge. */
+  ai: ["Research", "Drafts", "QA", "Insights"],
+  human: "Human in the loop",
+  /** 10⁻⁵: values written on the highlighted base pairs. */
+  values: ["Craft", "Honesty", "Outcomes"],
+};

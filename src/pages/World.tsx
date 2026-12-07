@@ -14,6 +14,16 @@ const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const stepHeight = (sections: HTMLElement | null) =>
   (sections?.firstElementChild as HTMLElement | null)?.offsetHeight || window.innerHeight;
 
+const SUPERSCRIPT = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+
+/** Live zoom readout: 0 → 10⁰, 2.4 → 10⁻²·⁴, 3 → 10⁻³. */
+const formatScale = (depth: number) => {
+  const tenths = Math.round(depth * 10);
+  if (tenths === 0) return "10⁰";
+  const [whole, fraction] = [Math.floor(tenths / 10), tenths % 10];
+  return `10⁻${SUPERSCRIPT[whole]}${fraction ? `·${SUPERSCRIPT[fraction]}` : ""}`;
+};
+
 /** /world: the Shafix micro universe. Each scroll step shrinks you 10× into the next layer of the story. */
 const World = () => {
   const reduced = usePrefersReducedMotion();
@@ -21,6 +31,7 @@ const World = () => {
   const target = useRef(0); // scroll depth in layers, read by the 3D scene every frame
   const sectionsRef = useRef<HTMLElement>(null);
   const markerRef = useRef<HTMLSpanElement>(null);
+  const readoutRef = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState(0);
 
   const jumpTo = useCallback(
@@ -49,6 +60,7 @@ const World = () => {
       const depth = Math.min(LAST_LAYER, Math.max(0, window.scrollY / stepHeight(sectionsRef.current)));
       target.current = depth;
       if (markerRef.current) markerRef.current.style.top = `${(depth / LAST_LAYER) * 100}%`;
+      if (readoutRef.current) readoutRef.current.textContent = formatScale(depth);
       setActive(Math.round(depth));
     };
     onScroll();
@@ -123,6 +135,9 @@ const World = () => {
               </li>
             ))}
           </ol>
+          <p aria-hidden="true" className="absolute -bottom-12 right-0 whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground/60">
+            Zoom <span ref={readoutRef} className="ml-1 text-primary">10⁰</span>
+          </p>
         </nav>
 
         {/* One screen per layer; the panel tells that layer's part of the story */}
