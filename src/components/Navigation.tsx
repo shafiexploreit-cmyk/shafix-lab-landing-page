@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils";
 
 const menuItems = [
   { title: "Philosophy", href: "#about" },
+  { title: "AI Workflow", href: "#ai" },
   { title: "Services", href: "#services" },
   { title: "Process", href: "#process" },
   { title: "Team", href: "#team" },
@@ -14,7 +15,7 @@ const menuItems = [
 ];
 
 // The desktop bar has a dedicated "Start a project" button, so Contact is left out of the links.
-const desktopItems = menuItems.slice(0, 5);
+const desktopItems = menuItems.filter((item) => item.href !== "#contact");
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 

@@ -44,7 +44,7 @@ const TeamSection = () => (
   <section className="section" id="team">
     <div className="shell">
       <SectionHeader
-        index="05"
+        index="06"
         eyebrow="The team"
         title={
           <>

@@ -69,7 +69,7 @@ const ContactSection = () => {
       <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-16">
         {/* Left: pitch + what happens next */}
         <Reveal className="lg:col-span-5">
-          <Eyebrow index="08">Contact</Eyebrow>
+          <Eyebrow index="09">Contact</Eyebrow>
           <h2 className="h2 mt-6">
             Start your <Accent>project.</Accent>
           </h2>

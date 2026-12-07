@@ -65,7 +65,7 @@ const TestimonialsSection = () => {
     <section className="section" id="testimonials">
       <div className="shell">
         <SectionHeader
-          index="06"
+          index="07"
           eyebrow="Testimonials"
           title={
             <>

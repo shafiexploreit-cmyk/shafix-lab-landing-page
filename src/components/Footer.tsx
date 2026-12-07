@@ -9,6 +9,7 @@ const serviceLinks = [
 
 const companyLinks = [
   { label: "Philosophy", href: "#about" },
+  { label: "AI Workflow", href: "#ai" },
   { label: "Services", href: "#services" },
   { label: "Process", href: "#process" },
   { label: "Team", href: "#team" },
@@ -32,6 +33,7 @@ const Footer = () => (
         <div className="md:col-span-4">
           <Logo />
           <p className="mt-4 font-mono text-xs text-muted-foreground">Engineering the X-factor.</p>
+          <p className="mt-2 text-sm text-foreground/80">AI-assisted digital agency. Human-led, AI-accelerated.</p>
           <div className="mt-8 flex flex-col gap-3 text-sm text-muted-foreground">
             <a href="mailto:hello@shafixlab.com" className="inline-flex items-center gap-2.5 transition-colors hover:text-primary">
               <Mail className="size-4" /> hello@shafixlab.com

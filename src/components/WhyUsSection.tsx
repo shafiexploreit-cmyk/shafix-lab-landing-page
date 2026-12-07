@@ -8,7 +8,7 @@ const reasons = [
   {
     icon: Zap,
     title: "Ship Fast",
-    description: "Agile sprints, weekly demos, and no bureaucracy. Most projects go from kickoff to launch in weeks, not months.",
+    description: "AI-assisted workflows, agile sprints, weekly demos, and no bureaucracy. Most projects go from kickoff to launch in weeks, not months.",
     stat: "2–6 weeks",
     statLabel: "avg. delivery",
   },
@@ -40,7 +40,7 @@ const WhyUsSection = () => (
     <div className="shell grid gap-14 lg:grid-cols-12">
       <div className="lg:col-span-5">
         <Reveal className="lg:sticky lg:top-32">
-          <Eyebrow index="03">Why Shafix Lab</Eyebrow>
+          <Eyebrow index="04">Why Shafix Lab</Eyebrow>
           <h2 className="h2 mt-6">
             The <Accent>difference.</Accent>
           </h2>

@@ -2,6 +2,7 @@ import { MotionConfig } from "framer-motion";
 import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
 import PhilosophySection from "@/components/PhilosophySection";
+import AIWorkflowSection from "@/components/AIWorkflowSection";
 import ServicesSection from "@/components/ServicesSection";
 import WhyUsSection from "@/components/WhyUsSection";
 import ProcessSection from "@/components/ProcessSection";
@@ -23,6 +24,7 @@ const Index = () => {
           <HeroSection />
           <TechMarquee />
           <PhilosophySection />
+          <AIWorkflowSection />
           <ServicesSection />
           <WhyUsSection />
           <ProcessSection />

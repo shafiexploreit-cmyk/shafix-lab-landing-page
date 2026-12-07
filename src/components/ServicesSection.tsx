@@ -59,7 +59,7 @@ const ServicesSection = () => (
   <section className="section" id="services">
     <div className="shell">
       <SectionHeader
-        index="02"
+        index="03"
         eyebrow="Services"
         title={
           <>

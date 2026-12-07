@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Clock, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, Clock, ShieldCheck, Sparkles } from "lucide-react";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import CountUp from "./shared/CountUp";
 import { cn } from "@/lib/utils";
@@ -98,6 +98,12 @@ const BuildCard = () => {
             })}
           </ul>
 
+          <div className="mt-4 flex items-center gap-3 rounded-xl border border-primary/20 bg-primary/[0.06] px-3 py-2.5">
+            <Sparkles className="size-4 shrink-0 text-primary" />
+            <span className="text-sm text-foreground">AI copilot</span>
+            <span className="ml-auto font-mono text-[10px] uppercase tracking-wider text-primary">Writing tests…</span>
+          </div>
+
           <div className="mt-6 border-t border-white/[0.06] pt-5">
             <div className="mb-2.5 flex justify-between font-mono text-[11px]">
               <span className="text-muted-foreground">Progress</span>
@@ -124,7 +130,7 @@ const BuildCard = () => {
                 </span>
               ))}
             </div>
-            <span className="font-mono text-[11px] text-muted-foreground">Core team on it</span>
+            <span className="font-mono text-[11px] text-muted-foreground">Core team + AI copilot</span>
           </div>
         </div>
       </div>
@@ -230,7 +236,8 @@ const HeroSection = () => {
             </h1>
 
             <motion.p {...fadeUp(0.5)} className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
-              One team. Every digital service. We build software, design experiences, create motion, and write content that converts.
+              <span className="text-foreground">An AI-assisted digital agency.</span> One team, every digital service: senior
+              people paired with AI to build software, design experiences, create motion, and write content that converts.
             </motion.p>
 
             <motion.div {...fadeUp(0.6)} className="mt-10 flex flex-wrap gap-3">

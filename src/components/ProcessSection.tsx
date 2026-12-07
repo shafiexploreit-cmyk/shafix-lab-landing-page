@@ -11,7 +11,7 @@ const steps = [
     icon: Search,
     step: "01",
     title: "Discovery",
-    description: "We deep-dive into your goals, users, and constraints to define exactly what needs to be built.",
+    description: "We deep-dive into your goals, users, and constraints, with AI-assisted research, to define exactly what needs to be built.",
   },
   {
     icon: Pencil,
@@ -23,7 +23,7 @@ const steps = [
     icon: Hammer,
     step: "03",
     title: "Build",
-    description: "Agile sprints with weekly demos. Clean code, tested, reviewed, and production-hardened.",
+    description: "Agile sprints with weekly demos. AI pair-programming, human code review: tested and production-hardened.",
   },
   {
     icon: Rocket,
@@ -41,7 +41,7 @@ const ProcessSection = () => (
     />
     <div className="shell relative">
       <SectionHeader
-        index="04"
+        index="05"
         eyebrow="How we work"
         title={
           <>

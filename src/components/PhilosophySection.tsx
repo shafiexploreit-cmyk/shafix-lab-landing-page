@@ -8,7 +8,7 @@ const pillars = [
   {
     icon: Gauge,
     title: "Extra speed",
-    body: "Lean sprints, weekly demos and performance budgets built into every release.",
+    body: "AI-assisted workflows, lean sprints and weekly demos, with performance budgets built into every release.",
   },
   {
     icon: ShieldCheck,

@@ -28,7 +28,7 @@ const LabSection = () => (
   <section className="section" id="lab">
     <div className="shell">
       <SectionHeader
-        index="07"
+        index="08"
         eyebrow="Our ventures"
         title={
           <>
