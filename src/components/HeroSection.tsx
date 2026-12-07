@@ -128,8 +128,16 @@ const HeroSection = () => {
             </motion.ul>
           </div>
 
-          {/* Right column: room for the AI core and its orbits, with a chip beneath */}
+          {/* Right column: room for the planet and its orbiting tech stack, with a hint and a chip beneath */}
           <div aria-hidden="true" className="relative hidden h-[540px] lg:col-span-5 lg:block">
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 2.2, duration: 1 }}
+              className="absolute bottom-[15%] right-[8%] flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground"
+            >
+              <span className="text-primary">✦</span> Click a satellite
+            </motion.p>
             {chips.map((chip, i) => (
               <motion.div
                 key={chip.label}

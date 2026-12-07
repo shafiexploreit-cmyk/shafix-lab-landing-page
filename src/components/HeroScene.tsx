@@ -1,21 +1,55 @@
 import { type MutableRefObject, useEffect, useMemo, useRef, useState } from "react";
-import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Canvas, type ThreeEvent, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Float, Html, Lightformer, MeshDistortMaterial } from "@react-three/drei";
 import * as THREE from "three";
 import { ParticleField } from "./ThreeBackground";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { cn } from "@/lib/utils";
 
 const MINT = "#5cebc5";
 const WHITE = "#e9edf5";
 const SKY = "#7dd3fc";
 const VIOLET = "#a5b4fc";
 
-// Three tilted orbits around the AI core; every service rides one of them.
-const ORBITS = [
-  { radius: 1.9, tilt: [1.18, 0, 0.32], speed: 0.24, nodes: [["Web", WHITE], ["Mobile", MINT], ["Backend", WHITE]] },
-  { radius: 2.4, tilt: [1.32, 0, -0.55], speed: -0.17, nodes: [["UI/UX", MINT], ["Motion", SKY], ["Content", WHITE]] },
-  { radius: 2.95, tilt: [1.02, 0.35, 0.95], speed: 0.13, nodes: [["Cloud", SKY], ["AI/ML", VIOLET]] },
-] as const;
+interface Satellite {
+  tech: string;
+  /** Revealed when the satellite is clicked: what this tool means for the client. */
+  word: string;
+  color: string;
+}
+
+// Three tilted orbits around the planet; each satellite is part of the tech stack.
+const ORBITS: { radius: number; tilt: [number, number, number]; speed: number; satellites: Satellite[] }[] = [
+  {
+    radius: 1.9,
+    tilt: [1.18, 0, 0.32],
+    speed: 0.24,
+    satellites: [
+      { tech: "React", word: "Feels instant", color: WHITE },
+      { tech: "Next.js", word: "Found on Google", color: MINT },
+      { tech: "Node.js", word: "Real-time", color: WHITE },
+    ],
+  },
+  {
+    radius: 2.4,
+    tilt: [1.32, 0, -0.55],
+    speed: -0.17,
+    satellites: [
+      { tech: "Figma", word: "Pixel-perfect", color: MINT },
+      { tech: "After Effects", word: "Scroll-stopping", color: SKY },
+      { tech: "Flutter", word: "One codebase", color: WHITE },
+    ],
+  },
+  {
+    radius: 2.95,
+    tilt: [1.02, 0.35, 0.95],
+    speed: 0.13,
+    satellites: [
+      { tech: "AWS", word: "Never sleeps", color: SKY },
+      { tech: "LangChain", word: "AI that acts", color: VIOLET },
+    ],
+  },
+];
 
 /** Soft radial sprite used for the core halo and node glows (built once, no image fetch). */
 const useGlowTexture = () =>
@@ -34,35 +68,69 @@ const useGlowTexture = () =>
     return texture;
   }, []);
 
-interface NodeProps {
-  label: string;
-  color: string;
+interface SatelliteProps extends Satellite {
   radius: number;
   phase: number;
   speed: number;
   glow: THREE.Texture;
-  showLabel: boolean;
+  interactive: boolean;
   reduced: boolean;
+  active: boolean;
+  onSelect: (tech: string) => void;
+  onHover: (hovering: boolean) => void;
   portal: MutableRefObject<HTMLElement>;
 }
 
-/** A service riding its orbit. Its label dims while the node passes behind the core. */
-const ServiceNode = ({ label, color, radius, phase, speed, glow, showLabel, reduced, portal }: NodeProps) => {
+/**
+ * A tech-stack satellite riding its orbit. Hovering stops it so it is easy to catch; clicking reveals its word.
+ * The label dims while the satellite passes behind the planet.
+ */
+const SatelliteNode = (props: SatelliteProps) => {
+  const { tech, word, color, radius, phase, speed, glow, interactive, reduced, active, onSelect, onHover, portal } = props;
   const node = useRef<THREE.Group>(null!);
   const labelRef = useRef<HTMLDivElement>(null);
   const angle = useRef(phase);
+  const [hovered, setHovered] = useState(false);
   const world = useMemo(() => new THREE.Vector3(), []);
   const center = useMemo(() => new THREE.Vector3(), []);
+  const lit = hovered || active;
+
+  // Never leave a pointer cursor behind if the scene unmounts mid-hover.
+  useEffect(() => () => void (document.body.style.cursor = ""), []);
 
   useFrame((_, delta) => {
-    if (!reduced) angle.current += speed * Math.min(delta, 0.05);
-    node.current.position.set(Math.cos(angle.current) * radius, Math.sin(angle.current) * radius, 0);
-    if (labelRef.current && node.current.parent?.parent) {
-      node.current.getWorldPosition(world);
-      node.current.parent.parent.getWorldPosition(center);
-      labelRef.current.style.opacity = world.z < center.z ? "0.3" : "1";
+    const dt = Math.min(delta, 0.05);
+    if (!reduced && !lit) angle.current += speed * dt;
+    const n = node.current;
+    n.position.set(Math.cos(angle.current) * radius, Math.sin(angle.current) * radius, 0);
+    const target = lit ? 1.8 : 1;
+    n.scale.setScalar(reduced ? target : THREE.MathUtils.damp(n.scale.x, target, 8, dt));
+    if (labelRef.current && n.parent?.parent) {
+      n.getWorldPosition(world);
+      n.parent.parent.getWorldPosition(center);
+      labelRef.current.style.opacity = lit || world.z >= center.z ? "1" : "0.3";
     }
   });
+
+  const handlers = interactive
+    ? {
+        onPointerOver: (e: ThreeEvent<PointerEvent>) => {
+          e.stopPropagation();
+          setHovered(true);
+          onHover(true);
+          document.body.style.cursor = "pointer";
+        },
+        onPointerOut: () => {
+          setHovered(false);
+          onHover(false);
+          document.body.style.cursor = "";
+        },
+        onClick: (e: ThreeEvent<MouseEvent>) => {
+          e.stopPropagation();
+          onSelect(tech);
+        },
+      }
+    : {};
 
   return (
     <group ref={node}>
@@ -71,27 +139,62 @@ const ServiceNode = ({ label, color, radius, phase, speed, glow, showLabel, redu
         <meshBasicMaterial color={color} toneMapped={false} />
       </mesh>
       <sprite scale={0.7}>
-        <spriteMaterial map={glow} color={color} transparent opacity={0.85} blending={THREE.AdditiveBlending} depthWrite={false} />
+        <spriteMaterial map={glow} color={color} transparent opacity={lit ? 1 : 0.85} blending={THREE.AdditiveBlending} depthWrite={false} />
       </sprite>
-      {showLabel && (
-        <Html ref={labelRef} portal={portal} center position={[0, 0.3, 0]} zIndexRange={[5, 0]} style={{ pointerEvents: "none", transition: "opacity 0.4s" }}>
-          <span className="whitespace-nowrap rounded-full border border-white/10 bg-[#0b0f1a]/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white/85 backdrop-blur">
-            {label}
-          </span>
+      {/* Invisible, generous hit area covering the satellite and its label: the dot alone is too small to catch */}
+      {interactive && (
+        <mesh visible={false} position={[0, 0.1, 0]} {...handlers}>
+          <sphereGeometry args={[0.32, 12, 12]} />
+        </mesh>
+      )}
+      {interactive && (
+        <Html ref={labelRef} portal={portal} center position={[0, 0.22, 0]} zIndexRange={[5, 0]} style={{ pointerEvents: "none", transition: "opacity 0.4s" }}>
+          {/* Zero-size anchor: the label grows upward from the satellite instead of covering it */}
+          <div className="relative size-0">
+            <div className="absolute bottom-0 left-1/2 -translate-x-1/2">
+              {active ? (
+                <div className="flex flex-col items-center whitespace-nowrap rounded-2xl border border-primary/30 bg-[#0b0f1a]/85 px-4 py-2.5 shadow-[0_0_40px_-8px_rgba(var(--primary-rgb),0.55)] backdrop-blur-md duration-300 animate-in fade-in zoom-in-90 slide-in-from-bottom-2 motion-reduce:animate-none">
+                  <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-primary/80">{tech}</span>
+                  <span className="text-accent-gradient mt-0.5 font-serif text-2xl italic leading-none">{word}</span>
+                </div>
+              ) : (
+                <span
+                  className={cn(
+                    "block whitespace-nowrap rounded-full border bg-[#0b0f1a]/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider backdrop-blur transition-colors duration-300",
+                    hovered ? "border-primary/50 text-white" : "border-white/10 text-white/85"
+                  )}
+                >
+                  {tech}
+                </span>
+              )}
+            </div>
+          </div>
         </Html>
       )}
     </group>
   );
 };
 
-/** The AI core: liquid chrome that ripples, wrapped in a soft mint halo, with every service in orbit around it. */
-const CoreSystem = ({ reduced, portal }: { reduced: boolean; portal: MutableRefObject<HTMLElement> }) => {
+interface CoreSystemProps {
+  reduced: boolean;
+  portal: MutableRefObject<HTMLElement>;
+  active: string | null;
+  onSelect: (tech: string) => void;
+}
+
+/** The planet: liquid chrome that ripples, wrapped in a soft mint halo, with the tech stack in orbit around it. */
+const CoreSystem = ({ reduced, portal, active, onSelect }: CoreSystemProps) => {
   const system = useRef<THREE.Group>(null!);
   const core = useRef<THREE.Mesh>(null!);
   const intro = useRef(reduced ? 1 : 0);
   const glow = useGlowTexture();
+  // While a satellite is hovered or open, the system holds still so the target does not slide away from the cursor.
+  const [hovering, setHovering] = useState(false);
+  const hold = hovering || active !== null;
+  const aim = useRef({ x: 0, y: 0 });
   const { viewport, size } = useThree();
-  const showLabels = size.width >= 768;
+  // Labels and clicks on tablet and up; on phones the scene sits behind the CTAs and stays decorative.
+  const interactive = size.width >= 768;
 
   // Landscape: right half beside the headline. Phone portrait: right of the CTAs, clear of the headline.
   // Tablet portrait: smaller, lower, between the CTAs and the service pills, clear of the subcopy.
@@ -108,12 +211,12 @@ const CoreSystem = ({ reduced, portal }: { reduced: boolean; portal: MutableRefO
     intro.current = Math.min(1, intro.current + dt * 0.5);
     const e = 1 - Math.pow(1 - intro.current, 3);
     const scroll = Math.min(1, window.scrollY / window.innerHeight);
-    const px = reduced ? 0 : state.pointer.x;
-    const py = reduced ? 0 : state.pointer.y;
+    if (!reduced && !hold) aim.current = { x: state.pointer.x, y: state.pointer.y };
+    const { x: px, y: py } = aim.current;
     const t = state.clock.elapsedTime;
 
-    g.rotation.x = THREE.MathUtils.damp(g.rotation.x, -py * 0.25 + scroll * 0.5, 3.5, dt);
-    g.rotation.y = THREE.MathUtils.damp(g.rotation.y, px * 0.4 - (1 - e) * 0.9, 3.5, dt);
+    g.rotation.x = THREE.MathUtils.damp(g.rotation.x, -py * 0.16 + scroll * 0.5, 3.5, dt);
+    g.rotation.y = THREE.MathUtils.damp(g.rotation.y, px * 0.26 - (1 - e) * 0.9, 3.5, dt);
     g.rotation.z = THREE.MathUtils.damp(g.rotation.z, scroll * 0.4, 3.5, dt);
     g.scale.setScalar(layout.scale * (0.6 + 0.4 * e) * (1 - scroll * 0.2));
     g.position.set(layout.x, layout.y + scroll * viewport.height * 0.12, 0);
@@ -123,7 +226,7 @@ const CoreSystem = ({ reduced, portal }: { reduced: boolean; portal: MutableRefO
 
   return (
     <group ref={system}>
-      <Float enabled={!reduced} speed={1.2} rotationIntensity={0.15} floatIntensity={0.35}>
+      <Float enabled={!reduced && !hold} speed={1.2} rotationIntensity={0.15} floatIntensity={0.35}>
         {/* Halo behind the core */}
         <sprite scale={5.2} position={[0, 0, -0.4]}>
           <spriteMaterial map={glow} color={MINT} transparent opacity={0.45} blending={THREE.AdditiveBlending} depthWrite={false} />
@@ -148,24 +251,26 @@ const CoreSystem = ({ reduced, portal }: { reduced: boolean; portal: MutableRefO
           />
         </mesh>
 
-        {/* Orbits and their services */}
+        {/* Orbits and their satellites */}
         {ORBITS.map((orbit, oi) => (
-          <group key={oi} rotation={orbit.tilt as unknown as THREE.Euler}>
+          <group key={oi} rotation={orbit.tilt}>
             <mesh>
               <torusGeometry args={[orbit.radius, 0.011, 8, 160]} />
               <meshBasicMaterial color={WHITE} transparent opacity={0.16} depthWrite={false} />
             </mesh>
-            {orbit.nodes.map(([label, color], ni) => (
-              <ServiceNode
-                key={label}
-                label={label}
-                color={color}
+            {orbit.satellites.map((satellite, ni) => (
+              <SatelliteNode
+                key={satellite.tech}
+                {...satellite}
                 radius={orbit.radius}
-                phase={(ni / orbit.nodes.length) * Math.PI * 2 + oi * 0.9}
+                phase={(ni / orbit.satellites.length) * Math.PI * 2 + oi * 0.9}
                 speed={orbit.speed}
                 glow={glow}
-                showLabel={showLabels}
+                interactive={interactive}
                 reduced={reduced}
+                active={active === satellite.tech}
+                onSelect={onSelect}
+                onHover={setHovering}
                 portal={portal}
               />
             ))}
@@ -176,11 +281,19 @@ const CoreSystem = ({ reduced, portal }: { reduced: boolean; portal: MutableRefO
   );
 };
 
-/** Hero WebGL scene: ambient particle field + AI core with orbiting services. Pauses when the hero is off screen. */
+/** Hero WebGL scene: ambient particle field + planet with the tech stack in orbit. Pauses when the hero is off screen. */
 const HeroScene = () => {
   const reduced = usePrefersReducedMotion();
   const wrapRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(true);
+  const [active, setActive] = useState<string | null>(null);
+
+  // A revealed word fades back to its label after a few seconds; clicking it again closes it sooner.
+  useEffect(() => {
+    if (!active) return;
+    const timer = window.setTimeout(() => setActive(null), 5000);
+    return () => window.clearTimeout(timer);
+  }, [active]);
 
   useEffect(() => {
     const el = wrapRef.current;
@@ -200,9 +313,15 @@ const HeroScene = () => {
         // Track the pointer across the whole page: the hero copy sits on top of the canvas.
         eventSource={document.getElementById("root") ?? undefined}
         eventPrefix="client"
+        onPointerMissed={() => setActive(null)}
       >
         {!reduced && <ParticleField />}
-        <CoreSystem reduced={reduced} portal={wrapRef as MutableRefObject<HTMLElement>} />
+        <CoreSystem
+          reduced={reduced}
+          portal={wrapRef as MutableRefObject<HTMLElement>}
+          active={active}
+          onSelect={(tech) => setActive((current) => (current === tech ? null : tech))}
+        />
         {/* Studio lights baked once into the environment map: no network fetch, no per-frame cost */}
         <Environment resolution={256} frames={1}>
           <color attach="background" args={["#0b0f1c"]} />
