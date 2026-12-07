@@ -1,8 +1,11 @@
-import { lazy, Suspense } from "react";
+import { type MouseEvent, lazy, Suspense } from "react";
+import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import CountUp from "./shared/CountUp";
 import Magnetic from "./shared/Magnetic";
+import { OrbitMark } from "./Logo";
+import { ENTER_WORLD_EVENT, loadWorld } from "@/pages/loadWorld";
 import { cn } from "@/lib/utils";
 
 const HeroScene = lazy(() => import("./HeroScene"));
@@ -36,7 +39,16 @@ const chips = [
 ];
 
 const HeroSection = () => {
+  const navigate = useNavigate();
   let wordIndex = 0;
+
+  // Ask the 3D scene to dive into the planet; if the scene is not loaded yet, go straight to /world.
+  const enterWorld = (e: MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    const event = new CustomEvent(ENTER_WORLD_EVENT, { cancelable: true });
+    window.dispatchEvent(event);
+    if (!event.defaultPrevented) navigate("/world");
+  };
 
   return (
     <section id="top" className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
@@ -117,6 +129,17 @@ const HeroSection = () => {
                   Explore services
                 </a>
               </Magnetic>
+              <a
+                href="/world"
+                onClick={enterWorld}
+                onPointerEnter={loadWorld}
+                onFocus={loadWorld}
+                className="group inline-flex h-12 items-center gap-2.5 rounded-full px-3 text-sm text-muted-foreground transition-colors duration-300 hover:text-foreground"
+              >
+                <OrbitMark className="size-5" />
+                Step inside Shafix
+                <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </a>
             </motion.div>
 
             <motion.ul {...fadeUp(0.7)} className="mt-10 flex flex-wrap gap-2" aria-label="What we do">
@@ -136,7 +159,7 @@ const HeroSection = () => {
               transition={{ delay: 2.2, duration: 1 }}
               className="absolute bottom-[15%] right-[8%] flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground"
             >
-              <span className="text-primary">✦</span> Click a satellite
+              <span className="text-primary">✦</span> Click a satellite · or the planet
             </motion.p>
             {chips.map((chip, i) => (
               <motion.div
